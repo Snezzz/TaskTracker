@@ -1,0 +1,163 @@
+метод ЗаполнитьПояснение(): Строка
+    возврат 
+"<!DOCTYPE html>
+<html lang='ru'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Проект «Управление задачами сотрудников»</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2933;
+    --muted: #616e7c;
+    --accent: #c8102e;
+    --border: #e4e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px 44px;
+    box-shadow: 0 4px 20px rgba(31, 41, 51, .06);
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    line-height: 1.25;
+  }
+  .subtitle {
+    margin: 0 0 32px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 19px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+  p { margin: 0 0 14px; }
+  ol, ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  li b { font-weight: 600; }
+  .entities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .entities li {
+    margin: 0;
+    padding: 4px 12px;
+    background: #f0f2f5;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 14px;
+  }
+  .lifecycle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 16px;
+    background: #fafbfc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+  }
+  .status {
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: #eef1f4;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .status.done { background: #e7f6ec; border-color: #bfe3ca; }
+  .status.ret { background: #fdeeee; border-color: #f2c6c6; }
+  .arrow { color: var(--muted); }
+  .note {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  @media (max-width: 600px) {
+    .page { padding: 24px 20px; }
+    h1 { font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+<div class='page'>
+
+  <h1>Проект «Управление задачами сотрудников»</h1>
+  <p class='subtitle'>Организация работы сотрудников над задачами: от постановки до подтверждения результата</p>
+
+  <h2>Назначение</h2>
+  <p>Система предназначена для организации работы сотрудников над задачами: от постановки до подтверждения результата. Она охватывает полный цикл — создание задачи, её назначение и выполнение, передачу на тестирование, тестирование и закрытие.</p>
+
+  <h2>Основные процессы</h2>
+  <ol>
+    <li><b>Создание задачи.</b> Автор формулирует задачу, указывает исполнителя, сроки, приоритет и прикладывает описание. Задача регистрируется в системе и получает уникальный номер.</li>
+    <li><b>Работа над задачей.</b> Исполнитель берёт задачу в работу, фиксирует затраченное время, оставляет комментарии и прикладывает результат (изменения, файлы, ссылки).</li>
+    <li><b>Передача на тестирование.</b> По завершении работы исполнитель переводит задачу в статус «На тестировании» и назначает тестировщика.</li>
+    <li><b>Тестирование.</b> Тестировщик проверяет результат: при успехе задача закрывается, при выявлении дефектов возвращается исполнителю с описанием замечаний.</li>
+    <li><b>Закрытие.</b> Задача считается выполненной после успешного тестирования и подтверждения автором.</li>
+  </ol>
+
+  <h2>Ключевые сущности</h2>
+  <ul class='entities'>
+    <li>Задача</li>
+    <li>Сотрудник</li>
+    <li>Автор</li>
+    <li>Исполнитель</li>
+    <li>Тестировщик</li>
+    <li>Статус задачи</li>
+    <li>Комментарий</li>
+    <li>Вложение</li>
+    <li>История изменений</li>
+  </ul>
+
+  <h2>Жизненный цикл задачи</h2>
+  <div class='lifecycle'>
+    <span class='status'>Новая</span>
+    <span class='arrow'>&#8594;</span>
+    <span class='status'>В работе</span>
+    <span class='arrow'>&#8594;</span>
+    <span class='status'>На тестировании</span>
+    <span class='arrow'>&#8594;</span>
+    <span class='status done'>Закрыта</span>
+    <span class='arrow'>/</span>
+    <span class='status ret'>Возвращена в работу</span>
+  </div>
+
+  <h2>Ожидаемый эффект</h2>
+  <p>Прозрачность статусов задач, фиксация ответственности на каждом этапе, накопление истории работ и замечаний, снижение числа «потерянных» задач.</p>
+
+  <p class='note'>Документ описывает концепцию проекта и может использоваться как основа для технического задания.</p>
+
+</div>
+</body>
+</html>
+"
+;
+
+
